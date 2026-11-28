@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d24">
+    <meta name="description" content="Nyumbani Stays administrator workspace.">
+    <title>Administrator | Nyumbani Stays</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <main class="admin-login-screen" id="admin-login">
+      <a class="brand admin-login-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">NYUMBANI <span>STAYS</span></span>
+      </a>
+      <section class="admin-login-card">
+        <p class="eyebrow">Private staff portal</p>
+        <h1>Administrator<br><em>sign in.</em></h1>
+        <p class="admin-login-copy">Sign in with an administrator account authorised by Nyumbani Stays.</p>
+        <form id="admin-login-form">
+          <label class="admin-field">Work email<input id="admin-email" name="email" type="email" value="duncanoteri@gmail.com" required autocomplete="username"></label>
+          <label class="admin-field">Password<input id="admin-password" name="password" type="password" value="Nyumbani2027" required autocomplete="current-password"></label>
+          <button class="button button-green button-full" id="admin-login-submit" type="submit">Sign in securely</button>
+        </form>
+        <p class="admin-login-message" id="admin-login-message" role="alert"></p>
+        <a class="admin-back-link" href="index.html">← Return to Nyumbani Stays</a>
+      </section>
+      <p class="admin-security-note">Access is verified against Supabase administrator roles and database policies.</p>
+    </main>
+
+    <div class="admin-layout" id="admin-workspace" hidden>
+      <aside class="admin-sidebar">
+        <a class="brand admin-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">NYUMBANI <span>STAYS</span></span>
+        </a>
+        <p class="admin-sidebar-label">ADMINISTRATION</p>
+        <nav class="admin-navigation" aria-label="Administrator sections">
+          <button class="admin-nav-item active" type="button" data-admin-tab="overview"><span>◫</span> Overview</button>
+          <button class="admin-nav-item" type="button" data-admin-tab="bookings"><span>▤</span> Booking requests</button>
+          <button class="admin-nav-item" type="button" data-admin-tab="properties"><span>⌂</span> Properties</button>
+          <button class="admin-nav-item" type="button" data-admin-tab="payouts"><span>◇</span> Host payouts</button>
+        </nav>
+        <div class="admin-sidebar-bottom">
+          <p>Signed in as<br><strong id="admin-user-email"></strong></p>
+          <button class="admin-signout" id="admin-signout" type="button">Sign out <span aria-hidden="true">↗</span></button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <p class="eyebrow">NYUMBANI STAYS · PRIVATE PORTAL</p>
+            <h1 id="admin-page-title">Overview</h1>
+          </div>
+          <a class="admin-site-link" href="index.html" target="_blank" rel="noopener">View public website <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="admin-alert" id="admin-alert" role="status" hidden></div>
+        <section id="admin-content" aria-live="polite"></section>
+      </main>
+    </div>
+  </body>
+</html>

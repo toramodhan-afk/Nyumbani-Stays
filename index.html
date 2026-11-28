@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102d24">
+    <meta name="description" content="Discover thoughtful, verified places to stay across Kenya with Nyumbani Stays.">
+    <title>Nyumbani Stays | Find your place in Kenya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Nyumbani Stays home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">NYUMBANI <span>STAYS</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#stays">Explore stays</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#about">Our promise</a>
+      </nav>
+      <div class="header-actions">
+        <button class="text-button" id="account-button" type="button">Sign in</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A curated collection across Kenya</p>
+          <h1>An exceptional<br>stay starts <em>here.</em></h1>
+          <p class="hero-description">Discover thoughtfully selected homes, boutique stays and private retreats—chosen for the way they make you feel.</p>
+          <div class="trust-note"><span class="trust-icon" aria-hidden="true">✓</span> Verified stays. Exceptional experiences.</div>
+        </div>
+        <div class="hero-art" role="img" aria-label="A welcoming coastal home surrounded by greenery">
+          <div class="hero-art-note">
+            <span class="note-stars">NYUMBANI STAYS</span>
+            <span>Thoughtful places, beautifully found</span>
+          </div>
+          <span class="art-caption">A little more room to unwind.</span>
+        </div>
+        <form class="search-panel" id="search-form">
+          <label class="search-field destination-field">
+            <span class="field-icon" aria-hidden="true">⌖</span>
+            <span class="field-content">
+              <span class="field-label">Where to?</span>
+              <input id="destination-input" name="destination" list="destinations" placeholder="County, town or area" autocomplete="off">
+              <datalist id="destinations"></datalist>
+            </span>
+          </label>
+          <label class="search-field">
+            <span class="field-icon" aria-hidden="true">▦</span>
+            <span class="field-content">
+              <span class="field-label">Check in</span>
+              <input id="checkin-input" name="checkin" type="date">
+            </span>
+          </label>
+          <label class="search-field">
+            <span class="field-icon" aria-hidden="true">▦</span>
+            <span class="field-content">
+              <span class="field-label">Check out</span>
+              <input id="checkout-input" name="checkout" type="date">
+            </span>
+          </label>
+          <label class="search-field guests-field">
+            <span class="field-icon" aria-hidden="true">♙</span>
+            <span class="field-content">
+              <span class="field-label">Guests</span>
+              <select id="guests-input" name="guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+                <option value="7">7 guests</option>
+                <option value="8">8+ guests</option>
+              </select>
+            </span>
+          </label>
+          <button class="button button-green search-button" type="submit">Search stays <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="content-section stays-section" id="stays">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A good place to begin</p>
+            <h2>Stays worth <em>the journey.</em></h2>
+          </div>
+          <a class="subtle-link" href="#stays">Explore all stays <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="category-list" id="category-list" aria-label="Filter by property type"></div>
+        <div class="results-summary" id="results-summary" aria-live="polite"></div>
+        <div class="property-grid" id="property-grid"></div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-intro">
+          <p class="eyebrow">Simple, thoughtful, transparent</p>
+          <h2>Your stay,<br><em>step by step.</em></h2>
+          <p>Every request is checked with the host before your dates are confirmed. No guesswork, no false promises.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span>01</span><div><h3>Find your stay</h3><p>Search by place, dates and the kind of stay you have in mind.</p></div></article>
+          <article class="step"><span>02</span><div><h3>Send a request</h3><p>Our team checks with the host and may place a short hold while confirming availability.</p></div></article>
+          <article class="step"><span>03</span><div><h3>Get the clear answer</h3><p>Once availability is confirmed, we'll share the next steps before payment.</p></div></article>
+        </div>
+      </section>
+
+      <section class="promise-section" id="about">
+        <div class="promise-seal" aria-hidden="true"><span>NS</span></div>
+        <div>
+          <p class="eyebrow">The Nyumbani promise</p>
+          <h2>Verified stays.<br><em>Exceptional experiences.</em></h2>
+        </div>
+        <p>Our collection pairs remarkable places with considered details and attentive support, so every stay feels effortless.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="#"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">NYUMBANI <span>STAYS</span></span></a>
+      <p>Exceptional stays across Kenya.</p>
+      <span>© <span id="year"></span> Nyumbani Stays</span>
+    </footer>
+
+    <dialog class="modal" id="property-dialog" aria-labelledby="property-title">
+      <button class="modal-close" type="button" aria-label="Close" data-close="property-dialog">×</button>
+      <div id="property-detail"></div>
+    </dialog>
+
+    <dialog class="modal modal-narrow" id="account-dialog" aria-labelledby="account-title">
+      <button class="modal-close" type="button" aria-label="Close" data-close="account-dialog">×</button>
+      <div class="dialog-content">
+        <p class="eyebrow">Welcome to Nyumbani</p>
+        <h2 id="account-title">Your next stay starts here.</h2>
+        <div class="form-tabs" role="tablist" aria-label="Account options">
+          <button class="form-tab active" type="button" data-account-mode="signin" role="tab" aria-selected="true">Sign in</button>
+          <button class="form-tab" type="button" data-account-mode="signup" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="account-form">
+          <div class="form-field" id="name-field" hidden><label for="account-name">Full name</label><input id="account-name" name="name" autocomplete="name"></div>
+          <div class="form-field"><label for="account-email">Email address</label><input id="account-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <div class="form-field"><label for="account-phone">Phone number <span>(for booking updates)</span></label><input id="account-phone" name="phone" type="tel" autocomplete="tel" placeholder="+254"></div>
+          <div class="form-field"><label for="account-password">Password</label><div class="password-input"><input id="account-password" name="password" type="password" required minlength="6" autocomplete="current-password"><button type="button" id="toggle-password">Show</button></div></div>
+          <div class="form-field" id="confirm-password-field" hidden><label for="account-confirm-password">Confirm password</label><input id="account-confirm-password" name="confirmPassword" type="password" minlength="6" autocomplete="new-password"></div>
+          <button class="button button-green button-full" type="submit" id="account-submit">Sign in</button>
+        </form>
+        <p class="form-message" id="account-message" role="status"></p>
+        <p class="demo-disclaimer" id="account-disclaimer"></p>
+      </div>
+    </dialog>
+
+    <dialog class="modal modal-wide" id="dashboard-dialog" aria-labelledby="dashboard-title">
+      <button class="modal-close" type="button" aria-label="Close" data-close="dashboard-dialog">×</button>
+      <div class="dialog-content">
+        <p class="eyebrow">Your Nyumbani</p>
+        <h2 id="dashboard-title">My booking requests</h2>
+        <div id="guest-bookings"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
