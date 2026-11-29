@@ -469,33 +469,46 @@ async function handleAccountSubmit(event) {
     $("#account-message").textContent = "Secure accounts are not connected yet. Please try again later.";
     return;
   }
-  if (activeAccountMode === "signup") {
-    const { data, error } = await supabaseClient.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: String(formData.get("name") || "").trim(),
-          phone: String(formData.get("phone") || "").trim()
+  const submitButton = $("#account-submit");
+  submitButton.disabled = true;
+  submitButton.textContent = activeAccountMode === "signup" ? "Creating account…" : "Signing in…";
+  try {
+    if (activeAccountMode === "signup") {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: window.location.origin,
+          data: {
+            full_name: String(formData.get("name") || "").trim(),
+            phone: String(formData.get("phone") || "").trim()
+          }
         }
+      });
+      if (error) {
+        $("#account-message").textContent = error.message;
+        return;
       }
-    });
-    if (error) {
-      $("#account-message").textContent = error.message;
-      return;
+      if (!data.session) {
+        activeAccountMode = "signin";
+        updateAccountMode();
+        $("#account-email").value = email;
+        $("#account-password").value = "";
+        $("#account-message").textContent = "Your account has been created. Check your email (including spam) and confirm your address. Then sign in here.";
+        return;
+      }
+      currentUser = data.session.user;
+    } else {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        $("#account-message").textContent = error.message;
+        return;
+      }
+      currentUser = data.user;
     }
-    if (!data.session) {
-      $("#account-message").textContent = "Please check your email to verify your account, then sign in to continue.";
-      return;
-    }
-    currentUser = data.session.user;
-  } else {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-    if (error) {
-      $("#account-message").textContent = error.message;
-      return;
-    }
-    currentUser = data.user;
+  } finally {
+    submitButton.disabled = false;
+    updateAccountMode();
   }
   updateAccountButton();
   $("#account-message").textContent = "";
