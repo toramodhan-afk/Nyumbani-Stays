@@ -1,6 +1,6 @@
 "use strict";
 
 window.NYUMBANI_SUPABASE_CONFIG = {
-  url: "https://YOUR_PROJECT_ID.supabase.co",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  url: "https://nrqkhsojbbaxxvebmudc.supabase.co",
+  anonKey: "sb_publishable_WHtIDm-B1LugZR7DiEbK6g_PNY2BfvH"
 };
